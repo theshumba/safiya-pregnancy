@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+<meta name="theme-color" content="#F5EFE6" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Bloom" />
+<meta name="description" content="A pregnancy companion. Designed by Safiya Jellal." />
+<title>Bloom — by Safiya Jellal</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23F5EFE6'/%3E%3Cpath d='M50 22c-12 0-22 9-22 22 0 11 8 19 18 21v8c0 2 2 4 4 4s4-2 4-4v-8c10-2 18-10 18-21 0-13-10-22-22-22z' fill='%235A7A55'/%3E%3Ccircle cx='50' cy='42' r='9' fill='%23F5EFE6'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============== ONBOARDING ============== -->
+<section id="onboarding" class="screen onboarding" hidden>
+  <div class="onboarding-inner">
+    <div class="onboarding-mark">
+      <svg viewBox="0 0 120 120" width="58" height="58" aria-hidden="true">
+        <path d="M60 18c-15 0-27 12-27 27 0 13 9 23 22 26v18c0 3 2 5 5 5s5-2 5-5V71c13-3 22-13 22-26 0-15-12-27-27-27z" fill="#5A7A55"/>
+        <circle cx="60" cy="45" r="11" fill="#F5EFE6"/>
+        <path d="M60 8c2 4 6 8 10 9-4 1-8 5-10 9-2-4-6-8-10-9 4-1 8-5 10-9z" fill="#C77B57"/>
+      </svg>
+    </div>
+    <p class="eyebrow">A pregnancy companion</p>
+    <h1 class="display">Bloom.</h1>
+    <p class="lede">Forty weeks of nourishment, knowledge and stillness. Designed for you.</p>
+
+    <div class="card soft" style="margin-top:32px">
+      <label class="field-label" for="due-date">When is baby due?</label>
+      <input type="date" id="due-date" class="field" />
+      <p class="hint" id="due-hint">Or tell us where you are now</p>
+      <label class="field-label" for="current-week-input" style="margin-top:14px">Or your current week</label>
+      <select id="current-week-input" class="field">
+        <option value="">Select a week…</option>
+      </select>
+    </div>
+
+    <div class="card soft" style="margin-top:18px">
+      <label class="field-label" for="name-input">Your name <span class="hint inline">(optional)</span></label>
+      <input type="text" id="name-input" class="field" placeholder="e.g. Safiya" />
+    </div>
+
+    <button id="onboarding-start" class="btn-primary" style="margin-top:28px">Begin</button>
+    <p class="signature">Designed by <em>Safiya Jellal</em></p>
+  </div>
+</section>
+
+<!-- ============== APP SHELL ============== -->
+<div id="app" class="app" hidden>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="topbar-left">
+        <p class="eyebrow tiny" id="greeting">Good morning</p>
+        <h1 class="topbar-title">Bloom</h1>
+      </div>
+      <button id="settings-btn" class="icon-btn" aria-label="Settings">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============== VIEW: HOME (WEEK BY WEEK) ============== -->
+  <main id="view-home" class="view active">
+
+    <section class="hero">
+      <p class="eyebrow">Where you are</p>
+      <div class="week-display">
+        <span class="week-number" id="week-number">12</span>
+        <span class="week-label">weeks</span>
+      </div>
+      <p id="trimester-label" class="trimester-label">First trimester</p>
+      <p id="weeks-to-go" class="meta">28 weeks to go · Due <span id="due-display">—</span></p>
+
+      <div class="week-slider-wrap">
+        <button id="week-prev" class="week-step" aria-label="Previous week">‹</button>
+        <input type="range" id="week-slider" min="1" max="40" value="12" />
+        <button id="week-next" class="week-step" aria-label="Next week">›</button>
+      </div>
+    </section>
+
+    <section class="card baby-card">
+      <p class="card-eyebrow">Baby this week</p>
+      <div class="baby-row">
+        <div class="baby-illus" id="baby-illus">
+          <!-- filled by JS -->
+        </div>
+        <div class="baby-meta">
+          <h3 class="display-sm" id="baby-size">Plum</h3>
+          <p class="baby-stats"><span id="baby-length">5.4 cm</span> · <span id="baby-weight">14 g</span></p>
+        </div>
+      </div>
+      <p class="body" id="baby-development">Reflexes are forming and tiny fingernails are starting to appear.</p>
+    </section>
+
+    <section class="card">
+      <p class="card-eyebrow">Mother this week</p>
+      <p class="body" id="mother-week"></p>
+    </section>
+
+    <section class="card tip-card">
+      <p class="card-eyebrow">Gentle reminder</p>
+      <p class="body" id="weekly-tip"></p>
+    </section>
+
+    <section class="card kicks-card" id="kicks-card" hidden>
+      <p class="card-eyebrow">Kick counter</p>
+      <p class="body small">From 28 weeks, count ten movements within two hours, once a day.</p>
+      <div class="kick-row">
+        <div class="kick-count">
+          <span class="kick-num" id="kick-num">0</span>
+          <span class="kick-of">/ 10</span>
+        </div>
+        <div class="kick-actions">
+          <button id="kick-add" class="btn-tonal">+ Movement</button>
+          <button id="kick-reset" class="btn-ghost">Reset</button>
+        </div>
+      </div>
+      <p class="hint" id="kick-elapsed">Tap when you feel a movement</p>
+    </section>
+
+    <section class="card hydration-card">
+      <p class="card-eyebrow">Hydration</p>
+      <p class="body small">Aim for 8–10 glasses a day</p>
+      <div class="glasses" id="glasses-row"></div>
+    </section>
+
+  </main>
+
+  <!-- ============== VIEW: NUTRITION ============== -->
+  <main id="view-nutrition" class="view">
+
+    <section class="section-head">
+      <p class="eyebrow">Nutrition</p>
+      <h2 class="display-sm">Eat well for two.</h2>
+      <p class="lede small">Tailored for your <span id="nutrition-trimester-label">first trimester</span>.</p>
+    </section>
+
+    <section class="card">
+      <p class="card-eyebrow">Key nutrients now</p>
+      <div id="key-nutrients" class="nutrient-list"></div>
+    </section>
+
+    <section class="card">
+      <p class="card-eyebrow">Foods to embrace</p>
+      <div id="foods-eat" class="food-list"></div>
+    </section>
+
+    <section class="card avoid-card">
+      <p class="card-eyebrow">Foods to avoid</p>
+      <ul id="foods-avoid" class="avoid-list"></ul>
+    </section>
+
+    <section class="card cafe-card">
+      <p class="card-eyebrow">Quick reference</p>
+      <p class="body small">Caffeine limit: under <strong>200&thinsp;mg</strong> a day (about one strong coffee).</p>
+      <p class="body small">Mercury: avoid shark, swordfish, marlin, king mackerel.</p>
+      <p class="body small">Cheese: pasteurised only; soft mould-ripened cheeses need cooking.</p>
+    </section>
+
+  </main>
+
+  <!-- ============== VIEW: BODY (SYMPTOMS + MOVEMENT) ============== -->
+  <main id="view-body" class="view">
+
+    <section class="section-head">
+      <p class="eyebrow">Body</p>
+      <h2 class="display-sm">Listen, move, soften.</h2>
+      <p class="lede small">Symptoms and movement for your <span id="body-trimester-label">first trimester</span>.</p>
+    </section>
+
+    <section class="card">
+      <p class="card-eyebrow">Common symptoms</p>
+      <div id="symptoms-list" class="symptom-list"></div>
+    </section>
+
+    <section class="card" id="movement-card">
+      <p class="card-eyebrow" id="movement-eyebrow">Movement & stretches</p>
+      <div id="movement-list" class="movement-list"></div>
+    </section>
+
+    <section class="card warn-card">
+      <p class="card-eyebrow">When to call your midwife</p>
+      <ul class="avoid-list">
+        <li>Heavy bleeding or persistent cramping</li>
+        <li>Severe headache or sudden visual changes</li>
+        <li>Persistent vomiting and inability to keep fluids down</li>
+        <li>Painful or burning urination</li>
+        <li>Reduced or no fetal movement (after 28 weeks)</li>
+        <li>Sudden swelling of hands or face</li>
+        <li>Fluid leaking from the vagina</li>
+        <li>Anything that simply feels wrong — trust yourself</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ============== VIEW: BIRTH PREP ============== -->
+  <main id="view-birth" class="view">
+
+    <section class="section-head">
+      <p class="eyebrow">Birth</p>
+      <h2 class="display-sm">Prepare in your own way.</h2>
+      <p class="lede small">From 32 weeks, gather the things that bring calm to your body.</p>
+    </section>
+
+    <section class="card">
+      <p class="card-eyebrow">Foods, teas & supplements</p>
+      <div id="birth-foods" class="food-list"></div>
+      <p class="hint">Always confirm with your midwife. Begin red raspberry leaf and dates around 32–36 weeks.</p>
+    </section>
+
+    <section class="card">
+      <p class="card-eyebrow">Birth-prep stretches</p>
+      <div id="birth-stretches" class="movement-list"></div>
+    </section>
+
+    <section class="card">
+      <p class="card-eyebrow">Your hospital bag</p>
+      <ul class="checklist" id="hospital-bag"></ul>
+    </section>
+
+    <section class="card plan-card">
+      <p class="card-eyebrow">Birth plan</p>
+      <h3 class="display-sm" style="margin:6px 0 4px">Write yours.</h3>
+      <p class="body small">A short statement of what matters to you — for the people in the room. You can change it any time.</p>
+      <button id="open-plan" class="btn-primary" style="margin-top:14px">Open your birth plan</button>
+    </section>
+
+    <section class="card brain-card">
+      <p class="card-eyebrow">A tool: BRAIN</p>
+      <p class="body small">Ask these five things before any intervention is begun:</p>
+      <div class="brain-grid">
+        <div><strong>B</strong><span>Benefits?</span></div>
+        <div><strong>R</strong><span>Risks?</span></div>
+        <div><strong>A</strong><span>Alternatives?</span></div>
+        <div><strong>I</strong><span>Intuition?</span></div>
+        <div><strong>N</strong><span>Nothing? Wait?</span></div>
+      </div>
+    </section>
+
+    <section class="card timer-card">
+      <p class="card-eyebrow">Contraction timer</p>
+      <div class="timer-display">
+        <div><span class="timer-label">Last contraction</span><span id="last-duration">—</span></div>
+        <div><span class="timer-label">Frequency</span><span id="last-frequency">—</span></div>
+      </div>
+      <div class="timer-row">
+        <button id="timer-btn" class="btn-primary big">Start a contraction</button>
+        <button id="timer-reset" class="btn-ghost">Clear</button>
+      </div>
+      <ul id="contraction-log" class="contraction-log"></ul>
+      <p class="hint">When contractions are <strong>5 minutes apart, lasting 1 minute, for 1 hour</strong> — it's time to call.</p>
+    </section>
+
+  </main>
+
+  <!-- ============== VIEW: JOURNAL ============== -->
+  <main id="view-journal" class="view">
+
+    <section class="section-head">
+      <p class="eyebrow">Journal</p>
+      <h2 class="display-sm">A diary, kept softly.</h2>
+      <p class="lede small">Write a sentence or a page. She'll want to read this one day.</p>
+    </section>
+
+    <section class="card">
+      <p class="card-eyebrow">New entry</p>
+      <label class="field-label">How are you today?</label>
+      <div class="mood-row" id="mood-row">
+        <button class="mood" data-mood="radiant">Radiant</button>
+        <button class="mood" data-mood="glad">Glad</button>
+        <button class="mood" data-mood="tender">Tender</button>
+        <button class="mood" data-mood="tired">Tired</button>
+        <button class="mood" data-mood="anxious">Anxious</button>
+        <button class="mood" data-mood="low">Low</button>
+      </div>
+      <label class="field-label" for="entry-text" style="margin-top:14px">In your own words</label>
+      <textarea id="entry-text" class="field big" rows="6" placeholder="Today I felt…"></textarea>
+      <div class="row" style="margin-top:14px">
+        <button id="save-entry" class="btn-primary">Save entry</button>
+        <span class="hint" id="entry-meta">Week <span id="entry-week-meta">—</span></span>
+      </div>
+    </section>
+
+    <section class="section-head" style="margin-top:32px">
+      <p class="eyebrow">Past entries</p>
+    </section>
+
+    <div id="entries-list" class="entries-list">
+      <p class="empty">No entries yet. Begin where you are.</p>
+    </div>
+
+  </main>
+
+  <!-- ============== BOTTOM NAV ============== -->
+  <nav class="tabbar">
+    <button class="tab active" data-view="home"><span class="tab-mark">●</span><span>Week</span></button>
+    <button class="tab" data-view="nutrition"><span class="tab-mark">●</span><span>Eat</span></button>
+    <button class="tab" data-view="body"><span class="tab-mark">●</span><span>Body</span></button>
+    <button class="tab" data-view="birth"><span class="tab-mark">●</span><span>Birth</span></button>
+    <button class="tab" data-view="journal"><span class="tab-mark">●</span><span>Journal</span></button>
+  </nav>
+
+</div>
+
+<!-- ============== BIRTH PLAN MODAL ============== -->
+<dialog id="plan-modal" class="modal">
+  <div class="modal-inner">
+    <header class="modal-head">
+      <p class="eyebrow">Birth plan</p>
+      <button id="close-plan" class="icon-btn" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="modal-body">
+      <p class="lede small">Read each section. Tick the things that feel like <em>you</em>. Your plan writes itself underneath.</p>
+
+      <div id="plan-sections"></div>
+
+      <section class="card own-words">
+        <p class="card-eyebrow">In your own words</p>
+        <textarea id="plan-own" class="field big" rows="5" placeholder="Anything else the people in the room should know about you…"></textarea>
+      </section>
+
+      <section class="card people-card">
+        <p class="card-eyebrow">Who is with you</p>
+        <p class="body small">A short note on who you'd like in the room, and who you wouldn't.</p>
+        <textarea id="plan-people" class="field" rows="3" placeholder="My partner, my doula, my mother. No students, please."></textarea>
+        <details class="advice">
+          <summary>Advice on companions →</summary>
+          <p>Choose <strong>two</strong> people who calm you. A partner and a doula is a strong pairing — research shows doulas reduce caesarean rates and shorten labour. Avoid bringing people who are anxious for you, or who you'll feel performative around. Your job in labour is to be entirely yourself.</p>
+        </details>
+      </section>
+
+      <section class="card boundary-card">
+        <p class="card-eyebrow">Holding your boundaries</p>
+        <ul class="advice-list">
+          <li><strong>"I do not consent to that"</strong> is a complete sentence.</li>
+          <li>If you need a moment, ask everyone to leave the room. You can.</li>
+          <li>Use the <strong>BRAIN</strong> tool before any intervention — Benefits, Risks, Alternatives, Intuition, Nothing/Now.</li>
+          <li>Let your advocate (partner or doula) be the spokesperson when you're in deep labour.</li>
+          <li>You can ask for a different midwife or doctor if you don't feel safe.</li>
+          <li>Vaginal exams are <em>optional</em> in most cases. You can decline.</li>
+        </ul>
+      </section>
+
+      <section class="card preview-card">
+        <p class="card-eyebrow">Preview</p>
+        <div id="plan-preview" class="plan-preview"></div>
+        <div class="row" style="margin-top:14px">
+          <button id="copy-plan" class="btn-tonal">Copy to share</button>
+          <button id="print-plan" class="btn-ghost">Print</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============== SETTINGS MODAL ============== -->
+<dialog id="settings-modal" class="modal">
+  <div class="modal-inner">
+    <header class="modal-head">
+      <p class="eyebrow">Settings</p>
+      <button id="close-settings" class="icon-btn" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="modal-body">
+      <section class="card">
+        <p class="card-eyebrow">Your name</p>
+        <input type="text" id="setting-name" class="field" />
+      </section>
+      <section class="card">
+        <p class="card-eyebrow">Due date</p>
+        <input type="date" id="setting-due" class="field" />
+        <p class="hint">Your current week updates automatically.</p>
+      </section>
+      <section class="card">
+        <p class="card-eyebrow">Or set the week directly</p>
+        <select id="setting-week" class="field"></select>
+      </section>
+      <section class="card">
+        <p class="card-eyebrow">Data</p>
+        <p class="body small">Everything you write — journal, birth plan, kicks — stays on this device.</p>
+        <button id="export-data" class="btn-tonal" style="margin-top:8px">Export everything</button>
+        <button id="reset-data" class="btn-ghost danger" style="margin-top:8px">Start again</button>
+      </section>
+      <p class="signature">Designed by <em>Safiya Jellal</em> · Built with care</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============== TOAST ============== -->
+<div id="toast" class="toast" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

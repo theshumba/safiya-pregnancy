@@ -1,0 +1,25 @@
+{
+  "name": "Bloom — pregnancy companion",
+  "short_name": "Bloom",
+  "description": "Forty weeks of nourishment, knowledge and stillness. Designed by Safiya Jellal.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5EFE6",
+  "theme_color": "#F5EFE6",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23F5EFE6'/%3E%3Cpath d='M96 42c-23 0-42 18-42 42 0 20 14 37 34 41v17c0 5 4 9 8 9s8-4 8-9V125c20-4 34-21 34-41 0-24-19-42-42-42z' fill='%235A7A55'/%3E%3Ccircle cx='96' cy='82' r='18' fill='%23F5EFE6'/%3E%3Cpath d='M96 18c4 8 12 16 20 18-8 2-16 10-20 18-4-8-12-16-20-18 8-2 16-10 20-18z' fill='%23C77B57'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23F5EFE6'/%3E%3Cpath d='M256 112c-61 0-112 48-112 112 0 53 38 99 90 109v45c0 13 10 23 22 23s22-10 22-23v-45c52-10 90-56 90-109 0-64-51-112-112-112z' fill='%235A7A55'/%3E%3Ccircle cx='256' cy='218' r='48' fill='%23F5EFE6'/%3E%3Cpath d='M256 48c11 21 32 42 53 48-21 6-42 27-53 48-11-21-32-42-53-48 21-6 42-27 53-48z' fill='%23C77B57'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
